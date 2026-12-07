@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* =========================================================
+   WhatChatAI — Balanced Emerald, Deep Slate & Warm Gold FX
+   ========================================================= */
+
+/* Clean Pure White Hero with Crisp Green & Subtle Gold Radial Accent */
+.hero-forest-grid {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(at 84% 16%, rgba(22, 163, 74, 0.12) 0px, transparent 46%),
+    radial-gradient(at 14% 82%, rgba(245, 158, 11, 0.06) 0px, transparent 42%),
+    radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+/* Soft Mint-Cream Section (Clean breathing room between white & dark banners) */
+.sage-section-bg {
+  background-color: #effaf3;
+  background-image:
+    radial-gradient(at 12% 20%, rgba(22, 163, 74, 0.08) 0px, transparent 48%),
+    radial-gradient(at 88% 80%, rgba(16, 185, 129, 0.08) 0px, transparent 48%);
+}
+
+/* Deep Midnight Slate Banner with Luminous Green Aurora */
+@keyframes bannerShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.slate-green-banner {
+  background-color: #0f172a;
+  background-image:
+    radial-gradient(circle at 18% 25%, rgba(34, 197, 94, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+    linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #064e3b 100%);
+  background-size: 135% 135%;
+  animation: bannerShift 14s ease infinite;
+}
+
+/* Vibrant Rich Emerald Banner for Ratings Highlight */
+.forest-banner-bg {
+  background-color: #064e3b;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(52, 211, 153, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(250, 204, 21, 0.15) 0%, transparent 42%),
+    linear-gradient(125deg, #064e3b 0%, #047857 52%, #0f766e 100%);
+  background-size: 140% 140%;
+  animation: bannerShift 12s ease infinite;
+}
+
+/* Animated Gradient Text */
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradientFlow 5s ease infinite;
+}
+
+/* Modal / Accordion Pop */
+@keyframes messagePop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-message-pop {
+  animation: messagePop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Soft Floating Badge */
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloat 4.2s ease-in-out infinite;
+}
+
+/* Pulsing Green Beacon Ring */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 14px rgba(34, 197, 94, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.pulse-green-ring {
+  animation: pulseRing 2.6s infinite;
+}
+
+/* Tactile Shimmer Button */
+.btn-fx {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn-fx::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.6s ease;
+}
+
+.btn-fx:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(22, 163, 74, 0.38);
+}
+
+.btn-fx:hover::after {
+  left: 145%;
+}
+
+.btn-fx:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Tactile Hover Card with Expanding Emerald-Gold Accent Bar */
+.fx-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.32s ease,
+    background-color 0.32s ease;
+}
+
+.fx-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #16a34a, #10b981, #f59e0b);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fx-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(22, 163, 74, 0.42);
+  box-shadow:
+    0 22px 44px -14px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(22, 163, 74, 0.12);
+}
+
+.fx-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Interactive Phone Mockup Hover Elevation */
+.fx-phone {
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fx-phone:hover {
+  transform: translateY(-8px) rotate(-0.6deg);
+  box-shadow: 0 32px 64px -16px rgba(15, 23, 42, 0.28);
+}
